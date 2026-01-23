@@ -11,22 +11,23 @@ export default function Header() {
 
   return (
     <>
-      <header className="fixed top-0 w-full z-[100] bg-black border-b border-gray-800">
+      <header className="fixed top-0 w-full z-[100] bg-black border-b border-gray-800" role="banner">
         <div className="max-w-7xl mx-auto px-4 md:px-6 h-16 md:h-20 flex items-center justify-between">
-        <Link href="/" className="flex items-center group cursor-pointer">
+        <Link href="/" className="flex items-center group cursor-pointer" aria-label="Next Zen AI Strategix - Home">
           <div className="h-8 md:h-10 w-auto relative">
             <Image
               src="/logo.png"
-              alt="Next Zen AI Strategix"
+              alt="Next Zen AI Strategix - Enterprise AI Consulting"
               width={180}
               height={40}
-              className="h-full w-auto object-contain"
+              className="h-full object-contain"
+              style={{ width: 'auto' }}
               priority
             />
           </div>
         </Link>
 
-        <nav className="hidden lg:flex items-center space-x-8">
+        <nav className="hidden lg:flex items-center space-x-8" role="navigation" aria-label="Main navigation">
           <a
             href="#what-we-do"
             className="nav-link text-gray-400 hover:text-white transition-colors"

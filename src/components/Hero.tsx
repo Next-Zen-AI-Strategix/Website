@@ -67,14 +67,14 @@ export default function Hero() {
           <div className="max-w-2xl">
             {/* Headline */}
             <h1 className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-bold text-white leading-tight mb-6">
-              Transform Your
+              Enterprise AI Consulting &
               <br />
-              <span className="text-zen">Business</span> with AI
+              <span className="text-zen">Digital Transformation</span>
             </h1>
 
             {/* Description */}
             <p className="text-base sm:text-lg text-white/70 leading-relaxed mb-8 max-w-xl">
-              Strategic AI solutions that drive growth, efficiency, and innovation for forward-thinking organizations.
+              Strategic AI solutions, cloud infrastructure, and intelligent automation that drive growth, efficiency, and innovation for forward-thinking enterprises across USA and India.
             </p>
 
             {/* CTAs */}
@@ -82,16 +82,19 @@ export default function Hero() {
               <a
                 href="#contact"
                 className="group inline-flex items-center justify-center gap-3 px-6 py-4 bg-zen text-black font-bold text-xs uppercase tracking-wider hover:bg-zen-light transition-all"
+                aria-label="Start your AI transformation project"
               >
                 Start a Project
                 <FontAwesomeIcon 
                   icon={faArrowRight} 
                   className="group-hover:translate-x-1 transition-transform" 
+                  aria-hidden="true"
                 />
               </a>
               <a
                 href="#what-we-do"
                 className="inline-flex items-center justify-center px-6 py-4 border-2 border-white/30 text-white font-bold text-xs uppercase tracking-wider hover:bg-white/10 hover:border-white/50 transition-all"
+                aria-label="Explore our AI and technology services"
               >
                 Explore Services
               </a>

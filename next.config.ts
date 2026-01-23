@@ -27,7 +27,7 @@ const securityHeaders = [
       "font-src 'self' https://fonts.gstatic.com data:",
       "img-src 'self' data: blob: https://images.unsplash.com https://*.supabase.co",
       "media-src 'self' blob:",
-      "connect-src 'self' https://*.supabase.co wss://*.supabase.co https://vercel.live https://*.vercel.app https://api.resend.com",
+      "connect-src 'self' https://*.supabase.co wss://*.supabase.co https://vercel.live https://*.vercel.app https://smtp-relay.brevo.com",
       "frame-src 'self' https://vercel.live",
       "frame-ancestors 'self'",
       "base-uri 'self'",

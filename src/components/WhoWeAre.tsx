@@ -39,19 +39,19 @@ const values = [
 
 export default function WhoWeAre() {
   return (
-    <section id="who-we-are" className="py-16 sm:py-20 md:py-28 px-4 sm:px-6 bg-gray-50">
+    <section id="who-we-are" className="py-16 sm:py-20 md:py-28 px-4 sm:px-6 bg-gray-50" aria-labelledby="who-we-are-heading">
       <div className="max-w-7xl mx-auto">
         <FadeInUp>
           <div className="text-center mb-12 sm:mb-16 md:mb-20">
             <span className="inline-block bg-black text-white font-bold uppercase tracking-[0.2em] sm:tracking-[0.3em] text-[10px] sm:text-[11px] mb-4 px-4 py-2 rounded-full">
               Who We Are
             </span>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-black tracking-tight mb-4 sm:mb-6">
-              Pioneering Enterprise Intelligence
+            <h2 id="who-we-are-heading" className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-black tracking-tight mb-4 sm:mb-6">
+              Leading AI Consulting Firm
             </h2>
             <p className="text-gray-500 text-base sm:text-lg max-w-3xl mx-auto">
               Next Zen AI Strategix is a global technology consulting firm
-              specializing in AI strategy, cloud infrastructure, and digital
+              specializing in AI strategy, machine learning solutions, cloud infrastructure, and digital
               transformation for enterprises across USA and India.
             </p>
           </div>

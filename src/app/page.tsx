@@ -20,7 +20,7 @@ export default function Home() {
     <>
       <Background />
       <Header />
-      <main className="flex-1">
+      <main className="flex-1" role="main">
         <Hero />
         <Marquee />
         <WhatWeDo />

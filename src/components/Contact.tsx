@@ -49,6 +49,7 @@ export default function Contact() {
     setSubmitting(true);
     setError("");
 
+    // Save to database
     const { error: submitError } = await submitContactForm({
       name: formData.name,
       email: formData.email,
@@ -59,30 +60,53 @@ export default function Contact() {
     if (submitError) {
       setError("There was an error sending your message. Please try again.");
       console.error(submitError);
-    } else {
-      setSubmitted(true);
-      setFormData({ name: "", email: "", interest: "AI Strategy & Consulting", details: "" });
+      setSubmitting(false);
+      return;
     }
 
+    // Send email via API
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          interest: formData.interest,
+          message: formData.details,
+        }),
+      });
+
+      if (!response.ok) {
+        console.error("Failed to send email notification");
+      }
+    } catch (emailError) {
+      console.error("Email notification error:", emailError);
+      // Don't show error to user since the form was already saved to database
+    }
+
+    setSubmitted(true);
+    setFormData({ name: "", email: "", interest: "AI Strategy & Consulting", details: "" });
     setSubmitting(false);
   };
 
   const currentOffice = officeLocations[selectedOffice];
 
   return (
-    <section id="contact" className="py-16 sm:py-20 md:py-28 px-4 sm:px-6 bg-white">
+    <section id="contact" className="py-16 sm:py-20 md:py-28 px-4 sm:px-6 bg-white" aria-labelledby="contact-heading">
       <div className="max-w-7xl mx-auto">
         <FadeInUp>
           <div className="text-center mb-12 sm:mb-16">
             <span className="inline-block bg-zen text-black font-bold uppercase tracking-[0.2em] sm:tracking-[0.3em] text-[10px] sm:text-[11px] mb-4 px-4 py-2 rounded-full">
               Get In Touch
             </span>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-black tracking-tight mb-4 sm:mb-6">
-              Ready to Transform?
+            <h2 id="contact-heading" className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-black tracking-tight mb-4 sm:mb-6">
+              Contact Our AI Consulting Team
             </h2>
             <p className="text-gray-500 text-base sm:text-lg max-w-2xl mx-auto">
-              Connect with our strategy leads for a technical audit or
-              deployment roadmap.
+              Connect with our AI strategy experts for a technical audit, deployment roadmap, or to discuss your digital transformation goals.
             </p>
           </div>
         </FadeInUp>

@@ -1,8 +1,18 @@
 import { NextRequest, NextResponse } from "next/server";
-import { Resend } from "resend";
+import nodemailer from "nodemailer";
 
-// Initialize Resend lazily to avoid build errors
-const getResend = () => new Resend(process.env.RESEND_API_KEY);
+// Initialize Brevo SMTP transporter
+const getTransporter = () => {
+  return nodemailer.createTransport({
+    host: "smtp-relay.brevo.com",
+    port: 587,
+    secure: false,
+    auth: {
+      user: process.env.BREVO_SMTP_LOGIN,
+      pass: process.env.BREVO_SMTP_KEY,
+    },
+  });
+};
 
 export async function POST(request: NextRequest) {
   try {
@@ -26,62 +36,129 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Send email to info@nextzenaistrategix.com
-    const resend = getResend();
-    const { error: emailError } = await resend.emails.send({
-      from: "Next Zen AI Contact Form <onboarding@resend.dev>",
-      to: ["info@nextzenaistrategix.com"],
+    // Send email to info@nextzenaistrategix.com using Brevo SMTP
+    const transporter = getTransporter();
+    const mailOptions = {
+      from: "Next Zen AI Strategix <noreply@nextzenaistrategix.com>",
+      to: "info@nextzenaistrategix.com",
       replyTo: email,
       subject: `New Contact Form Submission: ${interest || "General Inquiry"}`,
       html: `
-        <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto;">
-          <h2 style="color: #000; border-bottom: 2px solid #D4FF00; padding-bottom: 10px;">
-            New Contact Form Submission
-          </h2>
-          
-          <table style="width: 100%; border-collapse: collapse; margin-top: 20px;">
+        <!DOCTYPE html>
+        <html lang="en">
+        <head>
+          <meta charset="UTF-8">
+          <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        </head>
+        <body style="margin: 0; padding: 0; background-color: #f4f4f4; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
+          <table role="presentation" style="width: 100%; border-collapse: collapse;">
             <tr>
-              <td style="padding: 10px; border-bottom: 1px solid #eee; font-weight: bold; width: 150px;">Name:</td>
-              <td style="padding: 10px; border-bottom: 1px solid #eee;">${name}</td>
-            </tr>
-            <tr>
-              <td style="padding: 10px; border-bottom: 1px solid #eee; font-weight: bold;">Email:</td>
-              <td style="padding: 10px; border-bottom: 1px solid #eee;">
-                <a href="mailto:${email}" style="color: #0066cc;">${email}</a>
+              <td align="center" style="padding: 40px 20px;">
+                <table role="presentation" style="width: 100%; max-width: 600px; border-collapse: collapse; background-color: #ffffff; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);">
+                  
+                  <!-- Header -->
+                  <tr>
+                    <td style="background-color: #000000; padding: 30px 40px; text-align: center;">
+                      <h1 style="margin: 0; color: #D4FF00; font-size: 24px; font-weight: 700; letter-spacing: 1px;">
+                        NEXT ZEN AI STRATEGIX
+                      </h1>
+                      <p style="margin: 8px 0 0 0; color: #888888; font-size: 12px; text-transform: uppercase; letter-spacing: 2px;">
+                        New Contact Form Submission
+                      </p>
+                    </td>
+                  </tr>
+                  
+                  <!-- Content -->
+                  <tr>
+                    <td style="padding: 40px;">
+                      
+                      <!-- Contact Details -->
+                      <table role="presentation" style="width: 100%; border-collapse: collapse; margin-bottom: 30px;">
+                        <tr>
+                          <td style="padding: 15px 0; border-bottom: 1px solid #eaeaea;">
+                            <p style="margin: 0 0 5px 0; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #999999; font-weight: 600;">Name</p>
+                            <p style="margin: 0; font-size: 16px; color: #333333; font-weight: 500;">${name}</p>
+                          </td>
+                        </tr>
+                        <tr>
+                          <td style="padding: 15px 0; border-bottom: 1px solid #eaeaea;">
+                            <p style="margin: 0 0 5px 0; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #999999; font-weight: 600;">Email</p>
+                            <p style="margin: 0; font-size: 16px;">
+                              <a href="mailto:${email}" style="color: #000000; text-decoration: none; border-bottom: 1px solid #D4FF00;">${email}</a>
+                            </p>
+                          </td>
+                        </tr>
+                        ${company ? `
+                        <tr>
+                          <td style="padding: 15px 0; border-bottom: 1px solid #eaeaea;">
+                            <p style="margin: 0 0 5px 0; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #999999; font-weight: 600;">Company</p>
+                            <p style="margin: 0; font-size: 16px; color: #333333; font-weight: 500;">${company}</p>
+                          </td>
+                        </tr>
+                        ` : ''}
+                        <tr>
+                          <td style="padding: 15px 0; border-bottom: 1px solid #eaeaea;">
+                            <p style="margin: 0 0 5px 0; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #999999; font-weight: 600;">Interest Area</p>
+                            <p style="margin: 0; font-size: 16px; color: #333333; font-weight: 500;">${interest || "Not specified"}</p>
+                          </td>
+                        </tr>
+                      </table>
+                      
+                      <!-- Message -->
+                      <div style="margin-bottom: 30px;">
+                        <p style="margin: 0 0 10px 0; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #999999; font-weight: 600;">Message</p>
+                        <div style="background-color: #f8f8f8; border-left: 3px solid #D4FF00; padding: 20px; border-radius: 0 4px 4px 0;">
+                          <p style="margin: 0; font-size: 15px; color: #333333; line-height: 1.6; white-space: pre-wrap;">${message}</p>
+                        </div>
+                      </div>
+                      
+                      <!-- Reply Button -->
+                      <table role="presentation" style="width: 100%; border-collapse: collapse;">
+                        <tr>
+                          <td align="center">
+                            <a href="mailto:${email}" style="display: inline-block; background-color: #000000; color: #ffffff; text-decoration: none; padding: 14px 32px; border-radius: 4px; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;">
+                              Reply to ${name.split(' ')[0]}
+                            </a>
+                          </td>
+                        </tr>
+                      </table>
+                      
+                    </td>
+                  </tr>
+                  
+                  <!-- Footer -->
+                  <tr>
+                    <td style="background-color: #fafafa; padding: 25px 40px; border-top: 1px solid #eaeaea;">
+                      <table role="presentation" style="width: 100%; border-collapse: collapse;">
+                        <tr>
+                          <td>
+                            <p style="margin: 0; font-size: 12px; color: #999999;">
+                              Submitted on ${new Date().toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric', timeZone: 'America/New_York' })}
+                            </p>
+                            <p style="margin: 4px 0 0 0; font-size: 12px; color: #999999;">
+                              ${new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit', timeZone: 'America/New_York' })} ET
+                            </p>
+                          </td>
+                          <td align="right">
+                            <p style="margin: 0; font-size: 11px; color: #bbbbbb;">
+                              Next Zen AI Strategix
+                            </p>
+                          </td>
+                        </tr>
+                      </table>
+                    </td>
+                  </tr>
+                  
+                </table>
               </td>
             </tr>
-            ${company ? `
-            <tr>
-              <td style="padding: 10px; border-bottom: 1px solid #eee; font-weight: bold;">Company:</td>
-              <td style="padding: 10px; border-bottom: 1px solid #eee;">${company}</td>
-            </tr>
-            ` : ''}
-            <tr>
-              <td style="padding: 10px; border-bottom: 1px solid #eee; font-weight: bold;">Interest Area:</td>
-              <td style="padding: 10px; border-bottom: 1px solid #eee;">${interest || "Not specified"}</td>
-            </tr>
           </table>
-          
-          <div style="margin-top: 20px;">
-            <h3 style="color: #333;">Message:</h3>
-            <div style="background: #f9f9f9; padding: 15px; border-radius: 5px; white-space: pre-wrap;">${message}</div>
-          </div>
-          
-          <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #eee; color: #666; font-size: 12px;">
-            <p>This message was sent from the Next Zen AI Strategix website contact form.</p>
-            <p>Submitted at: ${new Date().toLocaleString('en-US', { timeZone: 'America/New_York' })} (ET)</p>
-          </div>
-        </div>
+        </body>
+        </html>
       `,
-    });
+    };
 
-    if (emailError) {
-      console.error("Email send error:", emailError);
-      return NextResponse.json(
-        { error: "Failed to send message. Please try again later." },
-        { status: 500 }
-      );
-    }
+    await transporter.sendMail(mailOptions);
 
     console.log("Contact form submission sent:", {
       name,

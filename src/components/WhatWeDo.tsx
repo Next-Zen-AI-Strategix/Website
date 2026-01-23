@@ -136,15 +136,15 @@ const services = [
 
 export default function WhatWeDo() {
   return (
-    <section id="what-we-do" className="relative py-16 sm:py-20 md:py-28 px-4 sm:px-6 bg-white">
+    <section id="what-we-do" className="relative py-16 sm:py-20 md:py-28 px-4 sm:px-6 bg-white" aria-labelledby="what-we-do-heading">
       <div className="max-w-7xl mx-auto">
         <FadeInUp>
           <div className="text-center mb-12 sm:mb-16 md:mb-20">
-            <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-black tracking-tight mb-4 sm:mb-6">
-              What We Do
+            <h2 id="what-we-do-heading" className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-black tracking-tight mb-4 sm:mb-6">
+              AI & Technology Services
             </h2>
             <p className="text-gray-500 text-base sm:text-lg max-w-2xl mx-auto">
-              Comprehensive technology solutions designed to accelerate your business growth
+              Enterprise-grade AI consulting, cloud infrastructure, cybersecurity, and digital transformation solutions to accelerate your business growth
             </p>
           </div>
         </FadeInUp>

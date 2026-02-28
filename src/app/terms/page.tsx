@@ -132,6 +132,81 @@ export default function Terms() {
                     info@nextzenaistrategix.com
                   </p>
                 </section>
+
+                <section>
+                  <h2 className="text-xl sm:text-2xl font-bold text-gray-900 mb-4">
+                    11. SMS / Text Messaging — Personal Information Statement
+                  </h2>
+                  <p className="text-gray-600 leading-relaxed">
+                    Next Zen AI Strategix LLC is committed to protecting your privacy. Any personal information you provide when opting into our SMS/text messaging program will <strong>not</strong> be shared, sold, or disclosed to third parties for promotional or marketing purposes. Your information is used solely to deliver the communications described below and to manage your messaging preferences.
+                  </p>
+                </section>
+
+                <section>
+                  <h2 className="text-xl sm:text-2xl font-bold text-gray-900 mb-4">
+                    12. SMS / Text Messaging — Brand Name
+                  </h2>
+                  <p className="text-gray-600 leading-relaxed">
+                    SMS and text messages under this program are sent by <strong>Next Zen AI Strategix LLC</strong>, the registered company name as submitted in our official business and 10 DLC registration documents.
+                  </p>
+                </section>
+
+                <section>
+                  <h2 className="text-xl sm:text-2xl font-bold text-gray-900 mb-4">
+                    13. SMS / Text Messaging — Types of Messages
+                  </h2>
+                  <p className="text-gray-600 leading-relaxed mb-4">
+                    By opting into our SMS program, you may receive the following types of messages from Next Zen AI Strategix LLC:
+                  </p>
+                  <ul className="list-disc list-inside text-gray-600 space-y-2">
+                    <li>Service updates and project status notifications</li>
+                    <li>Appointment reminders and scheduling confirmations</li>
+                    <li>Responses to inquiries submitted through our contact form or other channels</li>
+                    <li>Important account and billing notifications</li>
+                    <li>General company announcements relevant to your engagement with us</li>
+                  </ul>
+                </section>
+
+                <section>
+                  <h2 className="text-xl sm:text-2xl font-bold text-gray-900 mb-4">
+                    14. SMS / Text Messaging — Message Frequency
+                  </h2>
+                  <p className="text-gray-600 leading-relaxed">
+                    Message frequency varies depending on your interactions and the nature of your engagement with Next Zen AI Strategix LLC. You may receive up to <strong>4 messages per month</strong> under normal circumstances. Transactional or time-sensitive messages (e.g., appointment reminders, direct replies to your inquiries) may be sent as needed.
+                  </p>
+                </section>
+
+                <section>
+                  <h2 className="text-xl sm:text-2xl font-bold text-gray-900 mb-4">
+                    15. SMS / Text Messaging — Data Rates Disclosure
+                  </h2>
+                  <p className="text-gray-600 leading-relaxed">
+                    <strong>Message and data rates may apply.</strong> Please check with your mobile carrier for details on your messaging and data plan. Next Zen AI Strategix LLC is not responsible for any charges incurred from your carrier in connection with receiving our text messages.
+                  </p>
+                </section>
+
+                <section>
+                  <h2 className="text-xl sm:text-2xl font-bold text-gray-900 mb-4">
+                    16. SMS / Text Messaging — Support Contact Information
+                  </h2>
+                  <p className="text-gray-600 leading-relaxed mb-4">
+                    If you need help or have questions about our SMS program, you can reach us through any of the following methods:
+                  </p>
+                  <ul className="list-disc list-inside text-gray-600 space-y-2">
+                    <li>Text <strong>HELP</strong> to the number from which you received our message to receive support information.</li>
+                    <li>Email us at <strong>info@nextzenaistrategix.com</strong> for assistance.</li>
+                    <li>Visit our website at <strong>nextzenaistrategix.com</strong> and use the Contact form.</li>
+                  </ul>
+                </section>
+
+                <section>
+                  <h2 className="text-xl sm:text-2xl font-bold text-gray-900 mb-4">
+                    17. SMS / Text Messaging — Opt-Out Information
+                  </h2>
+                  <p className="text-gray-600 leading-relaxed">
+                    You may opt out of receiving SMS messages from Next Zen AI Strategix LLC at any time. To unsubscribe, text <strong>STOP</strong> to the number from which you received our message. After opting out, you will receive a single confirmation message and no further messages will be sent to your number, except as required by law. To re-subscribe at any time, text <strong>START</strong> to the same number.
+                  </p>
+                </section>
               </div>
             </div>
           </FadeInUp>

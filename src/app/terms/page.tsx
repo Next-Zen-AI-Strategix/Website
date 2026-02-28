@@ -204,7 +204,7 @@ export default function Terms() {
                     17. SMS / Text Messaging — Opt-Out Information
                   </h2>
                   <p className="text-gray-600 leading-relaxed">
-                    You may opt out of receiving SMS messages from Next Zen AI Strategix LLC at any time. To unsubscribe, text <strong>STOP</strong> to the number from which you received our message. After opting out, you will receive a single confirmation message and no further messages will be sent to your number, except as required by law. To re-subscribe at any time, text <strong>START</strong> to the same number.
+                    You may opt out of receiving SMS messages from Next Zen AI Strategix LLC at any time. To unsubscribe, text <strong>STOP</strong> to the number from which you received our message. After opting out, you will receive a single confirmation message and no further messages will be sent, except as required by law. To re-subscribe at any time, text <strong>START</strong> to the same number.
                   </p>
                 </section>
               </div>

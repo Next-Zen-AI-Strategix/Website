@@ -25,7 +25,7 @@ export default function Terms() {
                 Terms of Service
               </h1>
               <p className="text-gray-500">
-                Last updated: January 2, 2026
+                Last updated: February 28, 2026
               </p>
             </div>
           </FadeInUp>

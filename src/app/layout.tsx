@@ -8,6 +8,7 @@ import "@fortawesome/fontawesome-svg-core/styles.css";
 config.autoAddCss = false;
 
 import { LenisProvider, LoadingProvider } from "@/components";
+import RecaptchaProvider from "@/components/RecaptchaProvider";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
   variable: "--font-plus-jakarta-sans",
@@ -264,7 +265,9 @@ export default function RootLayout({
         className={`${plusJakartaSans.variable} ${jetbrainsMono.variable} antialiased selection:bg-zen selection:text-white`}
       >
         <LoadingProvider>
-          <LenisProvider>{children}</LenisProvider>
+          <RecaptchaProvider>
+            <LenisProvider>{children}</LenisProvider>
+          </RecaptchaProvider>
         </LoadingProvider>
       </body>
     </html>

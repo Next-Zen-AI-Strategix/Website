@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useParams } from "next/navigation";
 import { Header, Footer, Background, FadeInUp } from "@/components";
 import Link from "next/link";
@@ -16,6 +16,7 @@ import {
 import { faGoogle as faGoogleBrand } from "@fortawesome/free-brands-svg-icons";
 import { supabase, Job, submitApplication, uploadResume, signInWithGoogle } from "@/lib/supabase";
 import { User } from "@supabase/supabase-js";
+import ReCAPTCHA from "react-google-recaptcha";
 
 const visaStatusOptions = [
   { value: "us_citizen", label: "U.S. Citizen" },
@@ -52,6 +53,10 @@ export default function ApplyJob() {
   const [currentStep, setCurrentStep] = useState(1);
   const [resumeFile, setResumeFile] = useState<File | null>(null);
   const [validationErrors, setValidationErrors] = useState<string[]>([]);
+  const [recaptchaToken, setRecaptchaToken] = useState<string | null>(null);
+
+  const recaptchaRef = useRef<ReCAPTCHA>(null);
+  const siteKey = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY ?? "";
 
   // Form state
   const [formData, setFormData] = useState({
@@ -276,9 +281,32 @@ export default function ApplyJob() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+
+    if (!recaptchaToken) {
+      setValidationErrors(["Please complete the reCAPTCHA verification."]);
+      scrollToFormTop();
+      return;
+    }
+
     setSubmitting(true);
 
     try {
+      // Verify reCAPTCHA server-side
+      const verifyResponse = await fetch("/api/apply", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ recaptchaToken }),
+      });
+      if (!verifyResponse.ok) {
+        const verifyData = await verifyResponse.json();
+        setValidationErrors([verifyData.error || "reCAPTCHA verification failed. Please try again."]);
+        recaptchaRef.current?.reset();
+        setRecaptchaToken(null);
+        setSubmitting(false);
+        scrollToFormTop();
+        return;
+      }
+
       let resumeUrl = "";
 
       // Upload resume if provided
@@ -339,12 +367,18 @@ export default function ApplyJob() {
       if (error) {
         console.error("Error submitting application:", error);
         alert("There was an error submitting your application. Please try again.");
+        recaptchaRef.current?.reset();
+        setRecaptchaToken(null);
       } else {
         setSubmitted(true);
+        recaptchaRef.current?.reset();
+        setRecaptchaToken(null);
       }
     } catch (error) {
       console.error("Error:", error);
       alert("There was an error submitting your application. Please try again.");
+      recaptchaRef.current?.reset();
+      setRecaptchaToken(null);
     }
 
     setSubmitting(false);
@@ -1402,6 +1436,35 @@ export default function ApplyJob() {
                       We'll review your application and contact you if we'd like to move forward.
                     </p>
                   </div>
+
+                  {/* SMS / reCAPTCHA disclosure */}
+                  <div className="bg-gray-50 border border-gray-200 rounded-lg p-4">
+                    <p className="text-xs text-gray-500 leading-relaxed">
+                      By providing your phone number and submitting this application, you agree to receive text messages from{" "}
+                      <strong className="text-black">Next Zen AI Strategix LLC</strong> about job opportunities, career services, elearning services, and project updates and agrees to{" "}
+                      <Link href="/terms" className="underline text-black hover:text-gray-700">Terms and Conditions</Link>{" "}
+                      and{" "}
+                      <Link href="/privacy-policy" className="underline text-black hover:text-gray-700">Privacy Policies.</Link>
+                      <br />
+                      Message frequency varies. Message and data rates may apply. Reply{" "}
+                      <strong>HELP</strong> for help. Reply <strong>STOP</strong> to cancel.
+                      <br />
+                      I authorize Next Zen AI Strategix LLC to contact me about its products and services.
+                    </p>
+                  </div>
+
+                  {/* reCAPTCHA v2 Checkbox */}
+                  {siteKey && (
+                    <div>
+                      <ReCAPTCHA
+                        ref={recaptchaRef}
+                        sitekey={siteKey}
+                        onChange={(token) => setRecaptchaToken(token)}
+                        onExpired={() => setRecaptchaToken(null)}
+                        theme="light"
+                      />
+                    </div>
+                  )}
                 </div>
               )}
 
@@ -1444,8 +1507,8 @@ export default function ApplyJob() {
                 ) : (
                   <button
                     type="submit"
-                    disabled={submitting}
-                    className="inline-flex items-center gap-2 px-8 py-3 bg-zen text-black rounded-md font-bold uppercase tracking-widest text-xs hover:brightness-110 transition-all disabled:opacity-50"
+                    disabled={submitting || !recaptchaToken}
+                    className="inline-flex items-center gap-2 px-8 py-3 bg-zen text-black rounded-md font-bold uppercase tracking-widest text-xs hover:brightness-110 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     {submitting ? (
                       <>

@@ -3,16 +3,17 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faEnvelope,
-  faUserGroup,
   faPaperPlane,
   faLocationDot,
   faPhone,
   faCheck,
   faSpinner,
 } from "@fortawesome/free-solid-svg-icons";
-import { FormEvent, useState } from "react";
+import { FormEvent, useState, useRef } from "react";
 import { FadeInUp } from "@/components";
 import { submitContactForm } from "@/lib/supabase";
+import ReCAPTCHA from "react-google-recaptcha";
+import Link from "next/link";
 
 const officeLocations = {
   usa: {
@@ -43,11 +44,23 @@ export default function Contact() {
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState("");
+  const [recaptchaToken, setRecaptchaToken] = useState<string | null>(null);
+
+  const recaptchaRef = useRef<ReCAPTCHA>(null);
+  const siteKey = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY ?? "";
+
+  const currentOffice = officeLocations[selectedOffice];
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    setSubmitting(true);
     setError("");
+
+    if (!recaptchaToken) {
+      setError("Please complete the reCAPTCHA verification.");
+      return;
+    }
+
+    setSubmitting(true);
 
     // Save to database
     const { error: submitError } = await submitContactForm({
@@ -60,39 +73,44 @@ export default function Contact() {
     if (submitError) {
       setError("There was an error sending your message. Please try again.");
       console.error(submitError);
+      recaptchaRef.current?.reset();
+      setRecaptchaToken(null);
       setSubmitting(false);
       return;
     }
 
-    // Send email via API
+    // Send email via API with reCAPTCHA token for server-side verification
     try {
       const response = await fetch("/api/contact", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           name: formData.name,
           email: formData.email,
           interest: formData.interest,
           message: formData.details,
+          recaptchaToken,
         }),
       });
 
       if (!response.ok) {
-        console.error("Failed to send email notification");
+        const data = await response.json();
+        setError(data.error || "reCAPTCHA verification failed. Please try again.");
+        recaptchaRef.current?.reset();
+        setRecaptchaToken(null);
+        setSubmitting(false);
+        return;
       }
     } catch (emailError) {
       console.error("Email notification error:", emailError);
-      // Don't show error to user since the form was already saved to database
     }
 
     setSubmitted(true);
     setFormData({ name: "", email: "", interest: "AI Strategy & Consulting", details: "" });
+    recaptchaRef.current?.reset();
+    setRecaptchaToken(null);
     setSubmitting(false);
   };
-
-  const currentOffice = officeLocations[selectedOffice];
 
   return (
     <section id="contact" className="py-16 sm:py-20 md:py-28 px-4 sm:px-6 bg-white" aria-labelledby="contact-heading">
@@ -138,15 +156,11 @@ export default function Contact() {
                     Contact
                   </p>
                 </div>
-
-                {/* Toggle Buttons for Phone */}
                 <div className="flex gap-2 mb-4">
                   <button
                     onClick={() => setSelectedOffice("usa")}
                     className={`flex-1 py-2.5 px-4 rounded-md font-bold uppercase tracking-widest text-[10px] transition-all ${
-                      selectedOffice === "usa"
-                        ? "bg-black text-white"
-                        : "bg-gray-200 text-gray-500 hover:bg-gray-300"
+                      selectedOffice === "usa" ? "bg-black text-white" : "bg-gray-200 text-gray-500 hover:bg-gray-300"
                     }`}
                   >
                     USA
@@ -154,15 +168,12 @@ export default function Contact() {
                   <button
                     onClick={() => setSelectedOffice("india")}
                     className={`flex-1 py-2.5 px-4 rounded-md font-bold uppercase tracking-widest text-[10px] transition-all ${
-                      selectedOffice === "india"
-                        ? "bg-black text-white"
-                        : "bg-gray-200 text-gray-500 hover:bg-gray-300"
+                      selectedOffice === "india" ? "bg-black text-white" : "bg-gray-200 text-gray-500 hover:bg-gray-300"
                     }`}
                   >
                     India
                   </button>
                 </div>
-
                 <div className="text-left">
                   <p className="text-sm md:text-base font-bold text-black">
                     {selectedOffice === "usa" ? "+1 (551) 371-2342" : "+91 93987 49595"}
@@ -171,7 +182,6 @@ export default function Contact() {
               </div>
             </FadeInUp>
 
-            {/* Office Location Selector */}
             <FadeInUp>
               <div className="p-5 md:p-6 bg-gray-50 border border-gray-200 rounded-lg">
                 <div className="flex items-center gap-3 mb-4">
@@ -182,15 +192,11 @@ export default function Contact() {
                     Office Locations
                   </p>
                 </div>
-
-                {/* Toggle Buttons */}
                 <div className="flex gap-2 mb-4">
                   <button
                     onClick={() => setSelectedOffice("usa")}
                     className={`flex-1 py-2.5 px-4 rounded-md font-bold uppercase tracking-widest text-[10px] transition-all ${
-                      selectedOffice === "usa"
-                        ? "bg-black text-white"
-                        : "bg-gray-200 text-gray-500 hover:bg-gray-300"
+                      selectedOffice === "usa" ? "bg-black text-white" : "bg-gray-200 text-gray-500 hover:bg-gray-300"
                     }`}
                   >
                     USA
@@ -198,20 +204,14 @@ export default function Contact() {
                   <button
                     onClick={() => setSelectedOffice("india")}
                     className={`flex-1 py-2.5 px-4 rounded-md font-bold uppercase tracking-widest text-[10px] transition-all ${
-                      selectedOffice === "india"
-                        ? "bg-black text-white"
-                        : "bg-gray-200 text-gray-500 hover:bg-gray-300"
+                      selectedOffice === "india" ? "bg-black text-white" : "bg-gray-200 text-gray-500 hover:bg-gray-300"
                     }`}
                   >
                     India
                   </button>
                 </div>
-
-                {/* Address Display */}
                 <div className="text-left space-y-1">
-                  <p className="text-black font-bold text-sm">
-                    {currentOffice.company}
-                  </p>
+                  <p className="text-black font-bold text-sm">{currentOffice.company}</p>
                   <p className="text-gray-500 text-sm">{currentOffice.address}</p>
                   <p className="text-gray-500 text-sm">{currentOffice.city}</p>
                   <p className="text-gray-500 text-sm">{currentOffice.country}</p>
@@ -224,10 +224,7 @@ export default function Contact() {
           <div className="lg:col-span-3">
             <FadeInUp>
               <div className="bg-gray-50 border border-gray-200 rounded-lg p-6 sm:p-8 md:p-10">
-                <form
-                  onSubmit={handleSubmit}
-                  className="space-y-5 sm:space-y-6"
-                >
+                <form onSubmit={handleSubmit} className="space-y-5 sm:space-y-6">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
                     <div className="space-y-2">
                       <label className="text-[10px] font-black uppercase tracking-widest text-gray-500 ml-1">
@@ -239,9 +236,7 @@ export default function Contact() {
                         placeholder="Jane Doe"
                         required
                         value={formData.name}
-                        onChange={(e) =>
-                          setFormData({ ...formData, name: e.target.value })
-                        }
+                        onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                       />
                     </div>
                     <div className="space-y-2">
@@ -254,12 +249,11 @@ export default function Contact() {
                         placeholder="jane@company.com"
                         required
                         value={formData.email}
-                        onChange={(e) =>
-                          setFormData({ ...formData, email: e.target.value })
-                        }
+                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                       />
                     </div>
                   </div>
+
                   <div className="space-y-2">
                     <label className="text-[10px] font-black uppercase tracking-widest text-gray-500 ml-1">
                       Interest Area
@@ -267,9 +261,7 @@ export default function Contact() {
                     <select
                       className="w-full px-4 py-3 bg-white border border-gray-200 rounded-md text-black focus:outline-none focus:border-zen focus:ring-0 transition-colors appearance-none cursor-pointer"
                       value={formData.interest}
-                      onChange={(e) =>
-                        setFormData({ ...formData, interest: e.target.value })
-                      }
+                      onChange={(e) => setFormData({ ...formData, interest: e.target.value })}
                     >
                       <option>AI Strategy & Consulting</option>
                       <option>Data & Analytics</option>
@@ -278,6 +270,7 @@ export default function Contact() {
                       <option>Custom Development</option>
                     </select>
                   </div>
+
                   <div className="space-y-2">
                     <label className="text-[10px] font-black uppercase tracking-widest text-gray-500 ml-1">
                       Project Details
@@ -288,11 +281,41 @@ export default function Contact() {
                       placeholder="Briefly describe your objectives..."
                       required
                       value={formData.details}
-                      onChange={(e) =>
-                        setFormData({ ...formData, details: e.target.value })
-                      }
-                    ></textarea>
+                      onChange={(e) => setFormData({ ...formData, details: e.target.value })}
+                    />
                   </div>
+
+                  {/* SMS Opt-In Disclosure */}
+                  <div className="text-xs text-gray-600 leading-relaxed">
+                    By providing your phone number and opting in, you agree to receive text
+                    messages from us about job opportunities, career services, elearning
+                    services, and project updates and agrees to{" "}
+                    <Link href="/terms" className="underline font-medium text-black hover:text-gray-700">
+                      Terms and Conditions
+                    </Link>{" "}
+                    and{" "}
+                    <Link href="/privacy-policy" className="underline font-medium text-black hover:text-gray-700">
+                      Privacy Policies.
+                    </Link>
+                    <br />
+                    Message frequency varies. Message and data rates may apply. Reply{" "}
+                    <strong>HELP</strong> for help. Reply <strong>STOP</strong> to cancel.
+                    <br />
+                    I authorize Next Zen AI Strategix LLC to contact me about its products and services.
+                  </div>
+
+                  {/* reCAPTCHA v2 Checkbox */}
+                  {siteKey && (
+                    <div>
+                      <ReCAPTCHA
+                        ref={recaptchaRef}
+                        sitekey={siteKey}
+                        onChange={(token) => setRecaptchaToken(token)}
+                        onExpired={() => setRecaptchaToken(null)}
+                        theme="light"
+                      />
+                    </div>
+                  )}
 
                   {error && (
                     <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-md text-sm">
@@ -308,8 +331,8 @@ export default function Contact() {
                   ) : (
                     <button
                       type="submit"
-                      disabled={submitting}
-                      className="w-full bg-black text-white py-4 rounded-md font-bold uppercase text-xs sm:text-sm tracking-[0.2em] flex items-center justify-center group hover:bg-gray-900 transition-colors disabled:opacity-50"
+                      disabled={submitting || !recaptchaToken}
+                      className="w-full bg-black text-white py-4 rounded-md font-bold uppercase text-xs sm:text-sm tracking-[0.2em] flex items-center justify-center group hover:bg-gray-900 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
                     >
                       {submitting ? (
                         <>

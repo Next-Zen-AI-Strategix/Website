@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import nodemailer from "nodemailer";
+import { verifyRecaptcha } from "@/lib/recaptcha";
 
 // Initialize Brevo SMTP transporter
 const getTransporter = () => {
@@ -17,7 +18,23 @@ const getTransporter = () => {
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
-    const { name, email, company, interest, message } = body;
+    const { name, email, company, interest, message, recaptchaToken } = body;
+
+    // Verify reCAPTCHA token
+    if (!recaptchaToken) {
+      return NextResponse.json(
+        { error: "reCAPTCHA verification is required" },
+        { status: 400 }
+      );
+    }
+
+    const isHuman = await verifyRecaptcha(recaptchaToken, 0.5);
+    if (!isHuman) {
+      return NextResponse.json(
+        { error: "reCAPTCHA verification failed. Please try again." },
+        { status: 400 }
+      );
+    }
 
     // Validate required fields
     if (!name || !email || !message) {

@@ -110,6 +110,9 @@ export default function Contact() {
     recaptchaRef.current?.reset();
     setRecaptchaToken(null);
     setSubmitting(false);
+
+    // Reset success message after 4 seconds so the form comes back
+    setTimeout(() => setSubmitted(false), 4000);
   };
 
   return (
@@ -323,33 +326,33 @@ export default function Contact() {
                     </div>
                   )}
 
-                  {submitted ? (
-                    <div className="bg-green-50 border border-green-200 text-green-700 px-4 py-4 rounded-md text-center">
+                  {submitted && (
+                    <div className="bg-green-50 border border-green-200 text-green-700 px-4 py-4 rounded-md text-center text-sm">
                       <FontAwesomeIcon icon={faCheck} className="mr-2" />
                       Message sent successfully! We'll be in touch soon.
                     </div>
-                  ) : (
-                    <button
-                      type="submit"
-                      disabled={submitting || !recaptchaToken}
-                      className="w-full bg-black text-white py-4 rounded-md font-bold uppercase text-xs sm:text-sm tracking-[0.2em] flex items-center justify-center group hover:bg-gray-900 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-                    >
-                      {submitting ? (
-                        <>
-                          <FontAwesomeIcon icon={faSpinner} className="mr-3 animate-spin" />
-                          Sending...
-                        </>
-                      ) : (
-                        <>
-                          Dispatch Message
-                          <FontAwesomeIcon
-                            icon={faPaperPlane}
-                            className="ml-3 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"
-                          />
-                        </>
-                      )}
-                    </button>
                   )}
+
+                  <button
+                    type="submit"
+                    disabled={submitting || !recaptchaToken}
+                    className="w-full bg-black text-white py-4 rounded-md font-bold uppercase text-xs sm:text-sm tracking-[0.2em] flex items-center justify-center group hover:bg-gray-900 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                  >
+                    {submitting ? (
+                      <>
+                        <FontAwesomeIcon icon={faSpinner} className="mr-3 animate-spin" />
+                        Sending...
+                      </>
+                    ) : (
+                      <>
+                        Dispatch Message
+                        <FontAwesomeIcon
+                          icon={faPaperPlane}
+                          className="ml-3 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"
+                        />
+                      </>
+                    )}
+                  </button>
                 </form>
               </div>
             </FadeInUp>

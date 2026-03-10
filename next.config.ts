@@ -29,7 +29,7 @@ const securityHeaders = [
       "media-src 'self' blob:",
       "connect-src 'self' https://*.supabase.co wss://*.supabase.co https://vercel.live https://*.vercel.app https://smtp-relay.brevo.com https://www.google.com/recaptcha/ https://recaptcha.google.com",
       "frame-src 'self' https://vercel.live https://www.google.com/recaptcha/ https://recaptcha.google.com",
-      "frame-ancestors 'self'",
+      "frame-ancestors 'self' https://www.google.com",
       "base-uri 'self'",
       "form-action 'self'",
     ].join('; '),

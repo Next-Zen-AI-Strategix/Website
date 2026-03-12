@@ -321,30 +321,23 @@ export default function Contact() {
                     </label>
                   </div>
 
-                  {/* SMS Opt-In Disclosure */}
-                  <div className="text-xs text-gray-600 leading-relaxed">{formData.smsOptIn ? (
-                    <>
-                      By providing your phone number and opting in, you agree to receive text
-                      messages from us about job opportunities, career services, elearning
-                      services, and project updates and agrees to{" "}
-                      <Link href="/terms" className="underline font-medium text-black hover:text-gray-700">
-                        Terms and Conditions
-                      </Link>{" "}
-                      and{" "}
-                      <Link href="/privacy-policy" className="underline font-medium text-black hover:text-gray-700">
-                        Privacy Policies.
-                      </Link>
-                      <br />
-                      Message frequency varies. Message and data rates may apply. Reply{" "}
-                      <strong>HELP</strong> for help. Reply <strong>STOP</strong> to cancel.
-                      <br />
-                      I authorize Next Zen AI Strategix LLC to contact me about its products and services.
-                    </>
-                  ) : (
-                    <>
-                      I authorize Next Zen AI Strategix LLC to contact me about its products and services.
-                    </>
-                  )}
+                  {/* SMS Opt-In Disclosure - Always Visible */}
+                  <div className="text-xs text-gray-600 leading-relaxed">
+                    By providing your phone number and opting in, you agree to receive text
+                    messages from us about job opportunities, career services, elearning
+                    services, and project updates and agrees to{" "}
+                    <Link href="/terms" className="underline font-medium text-black hover:text-gray-700">
+                      Terms and Conditions
+                    </Link>{" "}
+                    and{" "}
+                    <Link href="/privacy-policy" className="underline font-medium text-black hover:text-gray-700">
+                      Privacy Policies.
+                    </Link>
+                    <br />
+                    Message frequency varies. Message and data rates may apply. Reply{" "}
+                    <strong>HELP</strong> for help. Reply <strong>STOP</strong> to cancel.
+                    <br />
+                    I authorize Next Zen AI Strategix LLC to contact me about its products and services.
                   </div>
 
                   {/* reCAPTCHA v2 Checkbox */}

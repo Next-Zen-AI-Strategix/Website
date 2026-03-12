@@ -18,7 +18,7 @@ const getTransporter = () => {
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
-    const { name, email, company, interest, message, recaptchaToken } = body;
+    const { name, email, phone, company, interest, message, smsOptIn, recaptchaToken } = body;
 
     // Verify reCAPTCHA token
     if (!recaptchaToken) {
@@ -105,6 +105,22 @@ export async function POST(request: NextRequest) {
                             </p>
                           </td>
                         </tr>
+                        ${phone ? `
+                        <tr>
+                          <td style="padding: 15px 0; border-bottom: 1px solid #eaeaea;">
+                            <p style="margin: 0 0 5px 0; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #999999; font-weight: 600;">Phone</p>
+                            <p style="margin: 0; font-size: 16px; color: #333333; font-weight: 500;">${phone}${smsOptIn ? ' <span style="color: #D4FF00; font-weight: 600;">✓ SMS Opt-In</span>' : ''}</p>
+                          </td>
+                        </tr>
+                        ` : ''}
+                        ${!phone && smsOptIn ? `
+                        <tr>
+                          <td style="padding: 15px 0; border-bottom: 1px solid #eaeaea;">
+                            <p style="margin: 0 0 5px 0; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #999999; font-weight: 600;">SMS Opt-In</p>
+                            <p style="margin: 0; font-size: 16px; color: #FFA500; font-weight: 600;">⚠️ Agreed to SMS but no phone provided</p>
+                          </td>
+                        </tr>
+                        ` : ''}
                         ${company ? `
                         <tr>
                           <td style="padding: 15px 0; border-bottom: 1px solid #eaeaea;">
@@ -180,8 +196,10 @@ export async function POST(request: NextRequest) {
     console.log("Contact form submission sent:", {
       name,
       email,
+      phone,
       company,
       interest,
+      smsOptIn,
       timestamp: new Date().toISOString(),
     });
 

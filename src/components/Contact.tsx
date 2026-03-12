@@ -36,8 +36,10 @@ export default function Contact() {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
+    phone: "",
     interest: "AI Strategy & Consulting",
     details: "",
+    smsOptIn: false,
   });
 
   const [selectedOffice, setSelectedOffice] = useState<"usa" | "india">("usa");
@@ -66,8 +68,10 @@ export default function Contact() {
     const { error: submitError } = await submitContactForm({
       name: formData.name,
       email: formData.email,
+      phone: formData.phone || undefined,
       interest: formData.interest,
       details: formData.details,
+      sms_opt_in: formData.smsOptIn,
     });
 
     if (submitError) {
@@ -87,8 +91,10 @@ export default function Contact() {
         body: JSON.stringify({
           name: formData.name,
           email: formData.email,
+          phone: formData.phone,
           interest: formData.interest,
           message: formData.details,
+          smsOptIn: formData.smsOptIn,
           recaptchaToken,
         }),
       });
@@ -106,13 +112,13 @@ export default function Contact() {
     }
 
     setSubmitted(true);
-    setFormData({ name: "", email: "", interest: "AI Strategy & Consulting", details: "" });
+    setFormData({ name: "", email: "", phone: "", interest: "AI Strategy & Consulting", details: "", smsOptIn: false });
     recaptchaRef.current?.reset();
     setRecaptchaToken(null);
     setSubmitting(false);
 
-    // Reset success message after 4 seconds so the form comes back
-    setTimeout(() => setSubmitted(false), 4000);
+    // Reset success message after 5 seconds so the form comes back
+    setTimeout(() => setSubmitted(false), 5000);
   };
 
   return (
@@ -259,6 +265,19 @@ export default function Contact() {
 
                   <div className="space-y-2">
                     <label className="text-[10px] font-black uppercase tracking-widest text-gray-500 ml-1">
+                      Phone Number <span className="text-gray-400">(Optional)</span>
+                    </label>
+                    <input
+                      type="tel"
+                      className="w-full px-4 py-3 bg-white border border-gray-200 rounded-md text-black placeholder:text-gray-400 focus:outline-none focus:border-zen focus:ring-0 transition-colors"
+                      placeholder="+1 (555) 123-4567"
+                      value={formData.phone}
+                      onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                    />
+                  </div>
+
+                  <div className="space-y-2">
+                    <label className="text-[10px] font-black uppercase tracking-widest text-gray-500 ml-1">
                       Interest Area
                     </label>
                     <select
@@ -288,27 +307,48 @@ export default function Contact() {
                     />
                   </div>
 
+                  {/* SMS Opt-In Checkbox */}
+                  <div className="flex items-start space-x-3">
+                    <input
+                      type="checkbox"
+                      id="smsOptIn"
+                      checked={formData.smsOptIn}
+                      onChange={(e) => setFormData({ ...formData, smsOptIn: e.target.checked })}
+                      className="mt-1 w-4 h-4 rounded border-gray-300 text-black focus:ring-zen focus:ring-offset-0"
+                    />
+                    <label htmlFor="smsOptIn" className="text-xs text-gray-700 font-medium cursor-pointer">
+                      I agree to receive text messages about job opportunities, career services, e-learning services, and project updates <span className="text-gray-500">(Optional)</span>
+                    </label>
+                  </div>
+
                   {/* SMS Opt-In Disclosure */}
-                  <div className="text-xs text-gray-600 leading-relaxed">
-                    By providing your phone number and opting in, you agree to receive text
-                    messages from us about job opportunities, career services, elearning
-                    services, and project updates and agrees to{" "}
-                    <Link href="/terms" className="underline font-medium text-black hover:text-gray-700">
-                      Terms and Conditions
-                    </Link>{" "}
-                    and{" "}
-                    <Link href="/privacy-policy" className="underline font-medium text-black hover:text-gray-700">
-                      Privacy Policies.
-                    </Link>
-                    <br />
-                    Message frequency varies. Message and data rates may apply. Reply{" "}
-                    <strong>HELP</strong> for help. Reply <strong>STOP</strong> to cancel.
-                    <br />
-                    I authorize Next Zen AI Strategix LLC to contact me about its products and services.
+                  <div className="text-xs text-gray-600 leading-relaxed">{formData.smsOptIn ? (
+                    <>
+                      By providing your phone number and opting in, you agree to receive text
+                      messages from us about job opportunities, career services, elearning
+                      services, and project updates and agrees to{" "}
+                      <Link href="/terms" className="underline font-medium text-black hover:text-gray-700">
+                        Terms and Conditions
+                      </Link>{" "}
+                      and{" "}
+                      <Link href="/privacy-policy" className="underline font-medium text-black hover:text-gray-700">
+                        Privacy Policies.
+                      </Link>
+                      <br />
+                      Message frequency varies. Message and data rates may apply. Reply{" "}
+                      <strong>HELP</strong> for help. Reply <strong>STOP</strong> to cancel.
+                      <br />
+                      I authorize Next Zen AI Strategix LLC to contact me about its products and services.
+                    </>
+                  ) : (
+                    <>
+                      I authorize Next Zen AI Strategix LLC to contact me about its products and services.
+                    </>
+                  )}
                   </div>
 
                   {/* reCAPTCHA v2 Checkbox */}
-                  {siteKey && (
+                  {!submitted && siteKey && (
                     <div>
                       <ReCAPTCHA
                         ref={recaptchaRef}
@@ -333,26 +373,28 @@ export default function Contact() {
                     </div>
                   )}
 
-                  <button
-                    type="submit"
-                    disabled={submitting || !recaptchaToken}
-                    className="w-full bg-black text-white py-4 rounded-md font-bold uppercase text-xs sm:text-sm tracking-[0.2em] flex items-center justify-center group hover:bg-gray-900 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-                  >
-                    {submitting ? (
-                      <>
-                        <FontAwesomeIcon icon={faSpinner} className="mr-3 animate-spin" />
-                        Sending...
-                      </>
-                    ) : (
-                      <>
-                        Dispatch Message
-                        <FontAwesomeIcon
-                          icon={faPaperPlane}
-                          className="ml-3 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"
-                        />
-                      </>
-                    )}
-                  </button>
+                  {!submitted && (
+                    <button
+                      type="submit"
+                      disabled={submitting || !recaptchaToken}
+                      className="w-full bg-black text-white py-4 rounded-md font-bold uppercase text-xs sm:text-sm tracking-[0.2em] flex items-center justify-center group hover:bg-gray-900 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                    >
+                      {submitting ? (
+                        <>
+                          <FontAwesomeIcon icon={faSpinner} className="mr-3 animate-spin" />
+                          Sending...
+                        </>
+                      ) : (
+                        <>
+                          Dispatch Message
+                          <FontAwesomeIcon
+                            icon={faPaperPlane}
+                            className="ml-3 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"
+                          />
+                        </>
+                      )}
+                    </button>
+                  )}
                 </form>
               </div>
             </FadeInUp>

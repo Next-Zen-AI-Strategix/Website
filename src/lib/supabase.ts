@@ -91,8 +91,10 @@ export interface ContactSubmission {
   id: string;
   name: string;
   email: string;
+  phone?: string;
   interest?: string;
   details: string;
+  sms_opt_in?: boolean;
   status: 'new' | 'in_progress' | 'completed' | 'spam';
   created_at: string;
 }

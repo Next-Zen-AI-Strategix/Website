@@ -24,7 +24,8 @@ const jetbrainsMono = JetBrains_Mono({
 
 const siteUrl = "https://nextzenaistrategix.com";
 const siteName = "Next Zen AI Strategix";
-const siteDescription = "Next Zen AI Strategix is a leading AI consulting firm specializing in enterprise AI strategy, machine learning solutions, cloud infrastructure, cybersecurity, and digital transformation. Serving businesses across USA and India with cutting-edge technology solutions.";
+const siteDescription = "We strategically transform and scale enterprises through an AI-driven ecosystem and intelligent automation - driving growth, efficiency, and innovation while building next-generation platforms and infrastructure products across the USA and India.";
+const siteTitle = "Next Zen AI Strategix | A Next-Generation AI-Centric IT Consulting & Innovation Company Transforming Digital Business Enterprises";
 
 export const viewport: Viewport = {
   themeColor: "#000000",
@@ -36,7 +37,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Next Zen AI Strategix | Enterprise AI Consulting & Digital Transformation",
+    default: siteTitle,
     template: "%s | Next Zen AI Strategix",
   },
   description: siteDescription,
@@ -107,7 +108,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: siteUrl,
     siteName: siteName,
-    title: "Next Zen AI Strategix | Enterprise AI Consulting & Digital Transformation",
+    title: siteTitle,
     description: siteDescription,
     images: [
       {
@@ -120,7 +121,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Next Zen AI Strategix | Enterprise AI Consulting & Digital Transformation",
+    title: siteTitle,
     description: siteDescription,
     images: [`${siteUrl}/og-image.png`],
     creator: "@nextzenai",

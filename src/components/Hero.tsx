@@ -63,25 +63,24 @@ export default function Hero() {
 
       {/* Content */}
       <div className="relative z-10 min-h-screen flex items-center">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-32 w-full">
-          <div className="max-w-2xl">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 lg:py-24 w-full">
+          <div className="max-w-xl">
             {/* Headline */}
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl xl:text-6xl font-bold text-white leading-tight mb-6">
-              Enterprise AI Consulting &
-              <br />
-              <span className="text-zen">Digital Transformation</span>
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl xl:text-5xl font-bold text-white leading-tight mb-4">
+              AI-Centric IT Consulting & Innovation
+              <span className="text-zen"> for Digital Enterprises</span>
             </h1>
 
             {/* Description */}
-            <p className="text-base sm:text-lg text-white/70 leading-relaxed mb-8 max-w-xl">
-              Strategic AI solutions, cloud infrastructure, and intelligent automation that drive growth, efficiency, and innovation for forward-thinking enterprises across USA and India.
+            <p className="text-base sm:text-lg text-white/70 leading-relaxed mb-6 max-w-lg">
+              We build AI platforms, intelligent automation, and scalable digital infrastructure to help enterprises grow faster across the USA and India.
             </p>
 
             {/* CTAs */}
-            <div className="flex flex-col sm:flex-row gap-4">
+            <div className="flex flex-col sm:flex-row gap-3">
               <a
                 href="#contact"
-                className="group inline-flex items-center justify-center gap-3 px-6 py-4 bg-zen text-black font-bold text-xs uppercase tracking-wider hover:bg-zen-light transition-all"
+                className="group inline-flex items-center justify-center gap-2.5 px-5 py-3 bg-zen text-black font-bold text-[11px] uppercase tracking-wider hover:bg-zen-light transition-all"
                 aria-label="Start your AI transformation project"
               >
                 Start a Project
@@ -93,7 +92,7 @@ export default function Hero() {
               </a>
               <a
                 href="#what-we-do"
-                className="inline-flex items-center justify-center px-6 py-4 border-2 border-white/30 text-white font-bold text-xs uppercase tracking-wider hover:bg-white/10 hover:border-white/50 transition-all"
+                className="inline-flex items-center justify-center px-5 py-3 border-2 border-white/30 text-white font-bold text-[11px] uppercase tracking-wider hover:bg-white/10 hover:border-white/50 transition-all"
                 aria-label="Explore our AI and technology services"
               >
                 Explore Services

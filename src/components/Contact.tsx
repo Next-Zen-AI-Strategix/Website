@@ -18,7 +18,7 @@ import Link from "next/link";
 const officeLocations = {
   usa: {
     name: "United States",
-    company: "Next Zen AI Strategix",
+    company: "Next Zen AI Strategix LLC",
     address: "97 Newkirk Street, Suite 341",
     city: "Jersey City, NJ 07306",
     country: "United States",

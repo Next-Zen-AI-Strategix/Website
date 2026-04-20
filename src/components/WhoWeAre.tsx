@@ -39,17 +39,17 @@ const values = [
 
 export default function WhoWeAre() {
   return (
-    <section id="who-we-are" className="py-16 sm:py-20 md:py-28 px-4 sm:px-6 bg-gray-50" aria-labelledby="who-we-are-heading">
+    <section id="who-we-are" className="py-16 sm:py-20 md:py-28 px-4 sm:px-6 bg-gradient-to-b from-zen/12 via-zen/5 to-gray-50" aria-labelledby="who-we-are-heading">
       <div className="max-w-7xl mx-auto">
         <FadeInUp>
           <div className="text-center mb-12 sm:mb-16 md:mb-20">
-            <span className="inline-block bg-black text-white font-bold uppercase tracking-[0.2em] sm:tracking-[0.3em] text-[10px] sm:text-[11px] mb-4 px-4 py-2 rounded-full">
-              About Us
+            <span className="inline-block bg-zen/35 text-black font-bold uppercase tracking-[0.2em] sm:tracking-[0.3em] text-[10px] sm:text-[11px] mb-4 px-4 py-2 rounded-full">
+              WHO WE ARE
             </span>
             <h2 id="who-we-are-heading" className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-black tracking-tight mb-4 sm:mb-6">
-              About Us
+              WHO WE ARE
             </h2>
-            <div className="text-gray-500 text-base sm:text-lg max-w-3xl mx-auto space-y-4">
+            <div className="text-gray-700 text-base sm:text-lg max-w-3xl mx-auto space-y-4">
               <p>
                 We are an AI-Centric IT consulting and innovation company focused on building intelligent, scalable platforms for modern businesses.
               </p>
@@ -69,23 +69,23 @@ export default function WhoWeAre() {
             <div className="absolute top-0 right-0 w-48 h-48 bg-zen/20 rounded-full blur-3xl" />
             <div className="relative z-10 p-8 sm:p-10 md:p-12">
               <div className="max-w-4xl mx-auto text-center">
-                <span className="inline-block bg-zen text-black font-bold uppercase tracking-[0.2em] text-[10px] mb-4 px-4 py-2 rounded-full">
+                <span className="inline-block bg-black text-white font-bold uppercase tracking-[0.2em] text-[10px] mb-4 px-4 py-2 rounded-full">
                   Our Mission and Vision
                 </span>
                 <div className="grid md:grid-cols-2 gap-5 sm:gap-6 mt-4 text-left">
-                  <div className="rounded-xl border border-zen/30 bg-white/80 p-5 sm:p-6">
-                    <h3 className="text-sm sm:text-base font-black uppercase tracking-[0.2em] text-black mb-3">
+                  <div className="rounded-xl border border-zen/50 bg-black p-5 sm:p-6">
+                    <h3 className="text-sm sm:text-base font-black uppercase tracking-[0.2em] text-white mb-3">
                       Mission
                     </h3>
-                    <p className="text-gray-600 text-sm sm:text-base leading-relaxed">
+                    <p className="text-zen text-sm sm:text-base leading-relaxed">
                       To accelerate business enterprise grow faster, operate smarter, and innovate with confidence by building intelligent AI platforms and scalable digital infrastructure products with security that deliver real-world business impact.
                     </p>
                   </div>
-                  <div className="rounded-xl border border-zen/30 bg-white/80 p-5 sm:p-6">
-                    <h3 className="text-sm sm:text-base font-black uppercase tracking-[0.2em] text-black mb-3">
+                  <div className="rounded-xl border border-zen/50 bg-black p-5 sm:p-6">
+                    <h3 className="text-sm sm:text-base font-black uppercase tracking-[0.2em] text-white mb-3">
                       Vision
                     </h3>
-                    <p className="text-gray-600 text-sm sm:text-base leading-relaxed">
+                    <p className="text-zen text-sm sm:text-base leading-relaxed">
                       To become a global leader in AI innovation and create technology that improves businesses and everyday life.
                     </p>
                   </div>

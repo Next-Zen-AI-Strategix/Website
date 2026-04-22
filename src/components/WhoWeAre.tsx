@@ -72,8 +72,8 @@ export default function WhoWeAre() {
                 <span className="inline-block bg-zen text-black font-bold uppercase tracking-[0.24em] text-[10px] sm:text-xs mb-5 px-5 py-2.5 rounded-full shadow-md">
                   Our Mission and Vision
                 </span>
-                <div className="grid md:grid-cols-2 gap-5 sm:gap-6 mt-5 text-left">
-                  <div className="group relative h-full overflow-hidden rounded-2xl border border-white/10 bg-black p-5 sm:p-7 shadow-[0_18px_40px_rgba(0,0,0,0.35)] ring-1 ring-white/5 transition-all duration-300 hover:-translate-y-1 hover:border-zen/60">
+                <div className="grid md:grid-cols-2 items-stretch gap-5 sm:gap-6 mt-5 text-left">
+                  <div className="group relative h-full overflow-hidden rounded-2xl border border-white/10 bg-black p-5 sm:p-7 shadow-[0_18px_40px_rgba(0,0,0,0.35)] ring-1 ring-white/5 transition-all duration-300 hover:-translate-y-1 hover:border-zen/60 flex flex-col">
                     <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-zen to-transparent" />
                     <div className="absolute -right-12 -top-12 h-32 w-32 rounded-full bg-zen/20 blur-2xl" />
                     <h3 className="relative mb-4">
@@ -81,11 +81,11 @@ export default function WhoWeAre() {
                         Mission
                       </span>
                     </h3>
-                    <p className="relative text-white text-sm sm:text-base leading-relaxed">
+                    <p className="relative text-white text-sm sm:text-base leading-relaxed text-justify [text-align-last:left]">
                       To accelerate business enterprise grow faster, operate smarter, and innovate with confidence by building intelligent AI platforms and scalable digital infrastructure products with security that deliver real-world business impact.
                     </p>
                   </div>
-                  <div className="group relative h-full overflow-hidden rounded-2xl border border-white/10 bg-black p-5 sm:p-7 shadow-[0_18px_40px_rgba(0,0,0,0.35)] ring-1 ring-white/5 transition-all duration-300 hover:-translate-y-1 hover:border-zen/60">
+                  <div className="group relative h-full overflow-hidden rounded-2xl border border-white/10 bg-black p-5 sm:p-7 shadow-[0_18px_40px_rgba(0,0,0,0.35)] ring-1 ring-white/5 transition-all duration-300 hover:-translate-y-1 hover:border-zen/60 flex flex-col">
                     <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-zen to-transparent" />
                     <div className="absolute -right-12 -top-12 h-32 w-32 rounded-full bg-zen/20 blur-2xl" />
                     <h3 className="relative mb-4">
@@ -93,7 +93,7 @@ export default function WhoWeAre() {
                         Vision
                       </span>
                     </h3>
-                    <p className="relative text-white text-sm sm:text-base leading-relaxed">
+                    <p className="relative text-white text-sm sm:text-base leading-relaxed text-justify [text-align-last:left]">
                       To become a global leader in AI innovation and create technology that improves businesses and everyday life.
                     </p>
                   </div>

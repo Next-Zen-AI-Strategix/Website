@@ -43,10 +43,10 @@ export default function WhoWeAre() {
       <div className="max-w-7xl mx-auto">
         <FadeInUp>
           <div className="text-center mb-12 sm:mb-16 md:mb-20">
-            <span className="inline-block bg-zen/35 text-black font-bold uppercase tracking-[0.2em] sm:tracking-[0.3em] text-[10px] sm:text-[11px] mb-4 px-4 py-2 rounded-full">
+            <span className="inline-block bg-zen/35 text-black font-bold uppercase tracking-[0.2em] sm:tracking-[0.3em] text-[9px] sm:text-[10px] mb-4 px-4 py-2 rounded-full">
               WHO WE ARE
             </span>
-            <h2 id="who-we-are-heading" className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-black tracking-tight mb-4 sm:mb-6">
+            <h2 id="who-we-are-heading" className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black text-black tracking-tight mb-4 sm:mb-6">
               WHO WE ARE
             </h2>
             <div className="text-gray-700 text-base sm:text-lg max-w-3xl mx-auto space-y-4">
@@ -69,23 +69,31 @@ export default function WhoWeAre() {
             <div className="absolute top-0 right-0 w-48 h-48 bg-zen/20 rounded-full blur-3xl" />
             <div className="relative z-10 p-8 sm:p-10 md:p-12">
               <div className="max-w-4xl mx-auto text-center">
-                <span className="inline-block bg-black text-white font-bold uppercase tracking-[0.2em] text-[10px] mb-4 px-4 py-2 rounded-full">
+                <span className="inline-block bg-zen text-black font-bold uppercase tracking-[0.24em] text-[10px] sm:text-xs mb-5 px-5 py-2.5 rounded-full shadow-md">
                   Our Mission and Vision
                 </span>
-                <div className="grid md:grid-cols-2 gap-5 sm:gap-6 mt-4 text-left">
-                  <div className="rounded-xl border border-zen/50 bg-black p-5 sm:p-6">
-                    <h3 className="text-sm sm:text-base font-black uppercase tracking-[0.2em] text-white mb-3">
-                      Mission
+                <div className="grid md:grid-cols-2 gap-5 sm:gap-6 mt-5 text-left">
+                  <div className="group relative h-full overflow-hidden rounded-2xl border border-white/10 bg-black p-5 sm:p-7 shadow-[0_18px_40px_rgba(0,0,0,0.35)] ring-1 ring-white/5 transition-all duration-300 hover:-translate-y-1 hover:border-zen/60">
+                    <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-zen to-transparent" />
+                    <div className="absolute -right-12 -top-12 h-32 w-32 rounded-full bg-zen/20 blur-2xl" />
+                    <h3 className="relative mb-4">
+                      <span className="inline-flex items-center bg-zen text-black font-bold uppercase tracking-[0.2em] text-[10px] sm:text-[11px] px-4 py-2 rounded-full shadow-sm">
+                        Mission
+                      </span>
                     </h3>
-                    <p className="text-zen text-sm sm:text-base leading-relaxed">
+                    <p className="relative text-white text-sm sm:text-base leading-relaxed">
                       To accelerate business enterprise grow faster, operate smarter, and innovate with confidence by building intelligent AI platforms and scalable digital infrastructure products with security that deliver real-world business impact.
                     </p>
                   </div>
-                  <div className="rounded-xl border border-zen/50 bg-black p-5 sm:p-6">
-                    <h3 className="text-sm sm:text-base font-black uppercase tracking-[0.2em] text-white mb-3">
-                      Vision
+                  <div className="group relative h-full overflow-hidden rounded-2xl border border-white/10 bg-black p-5 sm:p-7 shadow-[0_18px_40px_rgba(0,0,0,0.35)] ring-1 ring-white/5 transition-all duration-300 hover:-translate-y-1 hover:border-zen/60">
+                    <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-zen to-transparent" />
+                    <div className="absolute -right-12 -top-12 h-32 w-32 rounded-full bg-zen/20 blur-2xl" />
+                    <h3 className="relative mb-4">
+                      <span className="inline-flex items-center bg-zen text-black font-bold uppercase tracking-[0.2em] text-[10px] sm:text-[11px] px-4 py-2 rounded-full shadow-sm">
+                        Vision
+                      </span>
                     </h3>
-                    <p className="text-zen text-sm sm:text-base leading-relaxed">
+                    <p className="relative text-white text-sm sm:text-base leading-relaxed">
                       To become a global leader in AI innovation and create technology that improves businesses and everyday life.
                     </p>
                   </div>

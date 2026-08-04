@@ -176,7 +176,7 @@ export default function Footer() {
               href="/terms"
               className="hover:text-black transition-colors"
             >
-              Terms of Service
+              Terms of Service.
             </Link>
           </nav>
         </div>

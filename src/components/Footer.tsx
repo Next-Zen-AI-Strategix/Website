@@ -1,5 +1,5 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faLinkedinIn, faGithub } from "@fortawesome/free-brands-svg-icons";
+import { faLinkedinIn, faInstagram } from "@fortawesome/free-brands-svg-icons";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -28,7 +28,7 @@ export default function Footer() {
             </p>
             <div className="flex space-x-3">
               <a
-                href="https://linkedin.com/company/nextzenaistrategix"
+                href="https://www.linkedin.com/company/next-zen-ai-strategix/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-8 h-8 sm:w-9 sm:h-9 rounded-md bg-black flex items-center justify-center text-zen hover:bg-gray-900 transition-all"
@@ -37,13 +37,23 @@ export default function Footer() {
                 <FontAwesomeIcon icon={faLinkedinIn} className="text-sm" aria-hidden="true" />
               </a>
               <a
-                href="https://github.com/nextzenaistrategix"
+                href="https://www.instagram.com/next.zen.ai.strategix"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-8 h-8 sm:w-9 sm:h-9 rounded-md bg-black flex items-center justify-center text-zen hover:bg-gray-900 transition-all"
-                aria-label="View Next Zen AI Strategix on GitHub"
+                aria-label="Follow Next Zen AI Strategix on Instagram"
               >
-                <FontAwesomeIcon icon={faGithub} className="text-sm" aria-hidden="true" />
+                <FontAwesomeIcon icon={faInstagram} className="text-sm" aria-hidden="true" />
+              </a>
+              <a 
+                href="https://nextzenorbit.vercel.app/" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="w-8 h-8 sm:w-9 sm:h-9 rounded-md bg-black flex items-center justify-center text-zen hover:bg-gray-900 transition-all overflow-hidden"
+                title="NextZen Orbit"
+                aria-label="Visit NextZen Orbit"
+              >
+                <img src="/only%20logo%20copy.png" alt="NextZen Orbit" className="w-4 h-4 sm:w-5 sm:h-5 object-contain" />
               </a>
             </div>
           </div>

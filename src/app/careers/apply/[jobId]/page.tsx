@@ -14,7 +14,7 @@ import {
   faUser,
 } from "@fortawesome/free-solid-svg-icons";
 import { faGoogle as faGoogleBrand } from "@fortawesome/free-brands-svg-icons";
-import { supabase, Job, submitApplication, uploadResume, signInWithGoogle } from "@/lib/supabase";
+import { supabase, Job, uploadResume, signInWithGoogle } from "@/lib/supabase";
 import { User } from "@supabase/supabase-js";
 import ReCAPTCHA from "react-google-recaptcha";
 
@@ -291,34 +291,17 @@ export default function ApplyJob() {
     setSubmitting(true);
 
     try {
-      // Verify reCAPTCHA server-side
-      const verifyResponse = await fetch("/api/apply", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ recaptchaToken }),
-      });
-      if (!verifyResponse.ok) {
-        const verifyData = await verifyResponse.json();
-        setValidationErrors([verifyData.error || "reCAPTCHA verification failed. Please try again."]);
-        recaptchaRef.current?.reset();
-        setRecaptchaToken(null);
-        setSubmitting(false);
-        scrollToFormTop();
-        return;
-      }
-
-      let resumeUrl = "";
+      let resumePath = "";
 
       // Upload resume if provided
       if (resumeFile && user) {
-        const { url, error } = await uploadResume(resumeFile, user.id);
-        if (url) resumeUrl = url;
+        const { path } = await uploadResume(resumeFile, user.id);
+        if (path) resumePath = path;
       }
 
       // Prepare application data
       const applicationData: Record<string, unknown> = {
         job_id: jobId,
-        user_id: user?.id,
         full_name: formData.full_name,
         email: formData.email,
         phone: formData.phone || undefined,
@@ -326,7 +309,6 @@ export default function ApplyJob() {
         linkedin_url: formData.linkedin_url || undefined,
         portfolio_url: formData.portfolio_url || undefined,
         github_url: formData.github_url || undefined,
-        resume_url: resumeUrl || undefined,
         cover_letter: formData.cover_letter || undefined,
         years_experience: formData.years_experience ? parseInt(formData.years_experience) : undefined,
         current_company: formData.current_company || undefined,
@@ -362,13 +344,23 @@ export default function ApplyJob() {
         applicationData.immigration_certified = formData.immigration_certified;
       }
 
-      const { error } = await submitApplication(applicationData);
+      // Server verifies reCAPTCHA + the signed-in user, then inserts the application
+      const { data: { session } } = await supabase.auth.getSession();
+      const response = await fetch("/api/apply", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${session?.access_token ?? ""}`,
+        },
+        body: JSON.stringify({ ...applicationData, resume_path: resumePath || undefined, recaptchaToken }),
+      });
 
-      if (error) {
-        console.error("Error submitting application:", error);
-        alert("There was an error submitting your application. Please try again.");
+      if (!response.ok) {
+        const data = await response.json().catch(() => ({}));
+        setValidationErrors([data.error || "There was an error submitting your application. Please try again."]);
         recaptchaRef.current?.reset();
         setRecaptchaToken(null);
+        scrollToFormTop();
       } else {
         setSubmitted(true);
         recaptchaRef.current?.reset();

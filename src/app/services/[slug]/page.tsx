@@ -19,7 +19,6 @@ import {
   faCubes,
   faUserShield,
   faMobileScreen,
-  faLaptopCode,
 } from "@fortawesome/free-solid-svg-icons";
 import { notFound } from "next/navigation";
 
@@ -132,7 +131,6 @@ const services = [
     offerings: [
       { title: "Full-Stack Development", description: "Build modern web applications with React, Node.js, and cloud-native technologies." },
       { title: "API Design & Integration", description: "Create robust APIs and integrate with third-party systems." },
-      { title: "Salesforce Development", description: "Customize and extend Salesforce to meet your business needs." },
       { title: "Mobile Applications", description: "Develop native and cross-platform mobile apps for iOS and Android." },
       { title: "Legacy Modernization", description: "Upgrade legacy systems to modern architectures without disruption." },
     ],
@@ -233,22 +231,6 @@ const services = [
       { title: "App Store Optimization", description: "Optimize app listings for discoverability and downloads." },
     ],
     benefits: ["Reach users on their preferred devices", "Deliver consistent experiences across platforms", "Reduce development costs with cross-platform approaches", "Enable offline functionality for better UX"],
-  },
-  {
-    slug: "salesforce",
-    title: "Salesforce & CRM Solutions",
-    description: "Salesforce implementation, customization, and integration for unified customer relationship management.",
-    icon: faLaptopCode,
-    image: "https://images.unsplash.com/photo-1560472354-b33ff0c44a43?w=1200&h=600&fit=crop",
-    overview: `Our Salesforce & CRM Solutions help organizations maximize their investment in customer relationship management. We implement, customize, and integrate Salesforce to meet your unique business needs.`,
-    offerings: [
-      { title: "Salesforce Implementation", description: "Deploy Salesforce Sales Cloud, Service Cloud, and Marketing Cloud." },
-      { title: "Custom Development", description: "Build custom apps and components on the Salesforce platform." },
-      { title: "Integration Services", description: "Connect Salesforce with ERP, marketing, and other systems." },
-      { title: "Data Migration", description: "Migrate data from legacy CRM systems to Salesforce." },
-      { title: "Training & Adoption", description: "Train users and drive adoption across the organization." },
-    ],
-    benefits: ["Improve sales productivity and win rates", "Enhance customer service and satisfaction", "Gain 360-degree view of customer relationships", "Automate marketing campaigns and lead nurturing"],
   },
   {
     slug: "research-development",

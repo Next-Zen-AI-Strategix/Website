@@ -41,7 +41,7 @@ const matrixItems = [
     icon: faCodeBranch,
     title: "Custom Software & CRM",
     description:
-      "Salesforce ecosystems built for performance and enterprise usability.",
+      "Custom platforms and CRM systems built for performance and enterprise usability.",
     label: "Matrix 01",
   },
   {

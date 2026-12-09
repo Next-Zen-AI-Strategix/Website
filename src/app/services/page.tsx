@@ -16,7 +16,6 @@ import {
   faCubes,
   faUserShield,
   faMobileScreen,
-  faLaptopCode,
 } from "@fortawesome/free-solid-svg-icons";
 
 const services = [
@@ -113,7 +112,6 @@ const services = [
     features: [
       "Full-Stack Development",
       "API Design & Integration",
-      "Salesforce Development",
       "Mobile Applications",
       "Legacy Modernization",
     ],
@@ -200,20 +198,6 @@ const services = [
       "Cross-Platform Development",
       "Backend Integration",
       "App Store Optimization",
-    ],
-  },
-  {
-    slug: "salesforce",
-    icon: faLaptopCode,
-    title: "Salesforce & CRM Solutions",
-    description:
-      "Salesforce implementation, customization, and integration for unified customer relationship management.",
-    features: [
-      "Salesforce Implementation",
-      "Custom Development",
-      "Integration Services",
-      "Data Migration",
-      "Training & Adoption",
     ],
   },
   {

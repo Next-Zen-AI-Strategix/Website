@@ -5,8 +5,10 @@ const { createClient } = require('@supabase/supabase-js');
 const fs = require('fs');
 const path = require('path');
 
-const supabaseUrl = 'https://qhgtobzpuijeqsfmzjhw.supabase.co';
-const supabaseServiceKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFoZ3RvYnpwdWlqZXFzZm16amh3Iiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc2Nzg3ODQzMSwiZXhwIjoyMDgzNDU0NDMxfQ.gwFBf9bHAAB0JhL6BPM-kJJjVlsr4fVhJGfzQp1Ty_4';
+require('dotenv').config({ path: '.env.local' });
+
+const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
 
 async function resetPolicies() {
   console.log('=== Resetting RLS Policies ===\n');

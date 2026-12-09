@@ -30,10 +30,10 @@ import {
   faNewspaper,
   faStar,
 } from "@fortawesome/free-solid-svg-icons";
+import type { Job, Article } from "@/lib/supabase";
 import {
-  supabase,
-  Job,
-  Article,
+  getApplications,
+  updateApplicationStatus,
   getAllJobs,
   createJob,
   updateJob,
@@ -45,7 +45,7 @@ import {
   deleteArticle,
   toggleArticlePublished,
   toggleArticleFeatured,
-} from "@/lib/supabase";
+} from "@/lib/adminApi";
 
 interface ApplicationWithJob {
   id: string;
@@ -192,7 +192,6 @@ export default function AdminDashboard() {
       const data = await response.json();
 
       if (data.success) {
-        sessionStorage.setItem("adminAuthenticated", "true");
         setIsAuthenticated(true);
       } else {
         setLoginError("Invalid username or password");
@@ -203,7 +202,7 @@ export default function AdminDashboard() {
   };
 
   const handleSignOut = () => {
-    sessionStorage.removeItem("adminAuthenticated");
+    fetch("/api/admin/auth", { method: "DELETE" }).catch(() => {});
     setIsAuthenticated(false);
     setUsername("");
     setPassword("");
@@ -215,19 +214,7 @@ export default function AdminDashboard() {
     setFetchError(null);
 
     try {
-      const { data, error } = await supabase
-        .from("job_applications")
-        .select(`
-          *,
-          jobs (
-            id,
-            title,
-            department,
-            location,
-            location_country
-          )
-        `)
-        .order("created_at", { ascending: false });
+      const { data, error } = await getApplications<ApplicationWithJob>();
 
       if (error) {
         console.error("Supabase fetch error:", error);
@@ -236,7 +223,7 @@ export default function AdminDashboard() {
       }
 
       if (data) {
-        setApplications(data as ApplicationWithJob[]);
+        setApplications(data);
         setLastRefreshed(new Date());
       }
     } catch (err) {
@@ -251,7 +238,7 @@ export default function AdminDashboard() {
   const fetchJobs = useCallback(async () => {
     setJobsLoading(true);
     try {
-      const { data, error } = await getAllJobs(true);
+      const { data, error } = await getAllJobs();
       if (error) {
         console.error("Jobs fetch error:", error);
         setJobError(`Failed to load jobs: ${error.message}`);
@@ -267,7 +254,7 @@ export default function AdminDashboard() {
 
   // Fetch articles
   const fetchArticles = useCallback(async () => {
-    const { data, error } = await getAllArticles(true);
+    const { data, error } = await getAllArticles();
     if (error) {
       console.error("Articles fetch error:", error);
       setArticleError(`Failed to load articles: ${error.message}`);
@@ -278,13 +265,18 @@ export default function AdminDashboard() {
     }
   }, []);
 
-  // Initial auth check
+  // Initial auth check (session lives in an httpOnly cookie, so ask the server)
   useEffect(() => {
-    const authStatus = sessionStorage.getItem("adminAuthenticated");
-    if (authStatus === "true") {
-      setIsAuthenticated(true);
-    }
-    setLoading(false);
+    fetch("/api/admin/auth")
+      .then((res) => res.json())
+      .then((data) => setIsAuthenticated(!!data.authenticated))
+      .catch(() => setIsAuthenticated(false))
+      .finally(() => setLoading(false));
+
+    // Any admin API call that gets a 401 (expired session) sends the user back to login
+    const onUnauthorized = () => setIsAuthenticated(false);
+    window.addEventListener("admin-unauthorized", onUnauthorized);
+    return () => window.removeEventListener("admin-unauthorized", onUnauthorized);
   }, []);
 
   // Fetch data when authenticated or tab changes
@@ -301,28 +293,13 @@ export default function AdminDashboard() {
     }
   }, [isAuthenticated, activeTab, fetchApplications, fetchJobs, fetchArticles]);
 
-  // Setup realtime subscription separately
+  // Load everything, then poll every 30s (realtime was removed: RLS now blocks browser reads)
   useEffect(() => {
     if (!isAuthenticated) return;
 
-    // Initial fetch of all data
     fetchApplications();
     fetchJobs();
     fetchArticles();
-
-    // Setup realtime subscription
-    const channel = supabase
-      .channel('admin-data')
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'job_applications' }, () => {
-        fetchApplications();
-      })
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'jobs' }, () => {
-        fetchJobs();
-      })
-      .on('postgres_changes', { event: '*', schema: 'public', table: 'articles' }, () => {
-        fetchArticles();
-      })
-      .subscribe();
 
     const refreshInterval = setInterval(() => {
       fetchApplications();
@@ -331,7 +308,6 @@ export default function AdminDashboard() {
     }, 30000);
 
     return () => {
-      channel.unsubscribe();
       clearInterval(refreshInterval);
     };
   }, [isAuthenticated, fetchApplications, fetchJobs, fetchArticles]);
@@ -343,10 +319,7 @@ export default function AdminDashboard() {
   };
 
   const updateStatus = async (applicationId: string, newStatus: string) => {
-    const { error } = await supabase
-      .from("job_applications")
-      .update({ status: newStatus, updated_at: new Date().toISOString() })
-      .eq("id", applicationId);
+    const { error } = await updateApplicationStatus(applicationId, newStatus);
 
     if (!error) {
       setApplications(prev =>

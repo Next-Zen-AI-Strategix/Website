@@ -14,7 +14,6 @@ import {
   faCubes,
   faUserShield,
   faMobileScreen,
-  faLaptopCode,
   faDatabase,
 } from "@fortawesome/free-solid-svg-icons";
 import Link from "next/link";
@@ -110,13 +109,6 @@ const services = [
     title: "Mobile App Development",
     description: "Native and cross-platform mobile applications for iOS and Android with seamless backend integration.",
     image: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=600&h=400&fit=crop", // Mobile app development
-  },
-  {
-    slug: "salesforce",
-    icon: faLaptopCode,
-    title: "Salesforce & CRM Solutions",
-    description: "Salesforce implementation, customization, and integration for unified customer relationship management.",
-    image: "https://images.unsplash.com/photo-1552664730-d307ca884978?w=600&h=400&fit=crop", // Team working on CRM
   },
   {
     slug: "research-development",

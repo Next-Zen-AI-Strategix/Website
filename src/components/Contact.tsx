@@ -11,7 +11,6 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 import { FormEvent, useState, useRef } from "react";
 import { FadeInUp } from "@/components";
-import { submitContactForm } from "@/lib/supabase";
 import ReCAPTCHA from "react-google-recaptcha";
 import Link from "next/link";
 
@@ -64,26 +63,7 @@ export default function Contact() {
 
     setSubmitting(true);
 
-    // Save to database
-    const { error: submitError } = await submitContactForm({
-      name: formData.name,
-      email: formData.email,
-      phone: formData.phone || undefined,
-      interest: formData.interest,
-      details: formData.details,
-      sms_opt_in: formData.smsOptIn,
-    });
-
-    if (submitError) {
-      setError("There was an error sending your message. Please try again.");
-      console.error(submitError);
-      recaptchaRef.current?.reset();
-      setRecaptchaToken(null);
-      setSubmitting(false);
-      return;
-    }
-
-    // Send email via API with reCAPTCHA token for server-side verification
+    // Server verifies reCAPTCHA, saves the submission, then emails the team
     try {
       const response = await fetch("/api/contact", {
         method: "POST",
@@ -107,8 +87,13 @@ export default function Contact() {
         setSubmitting(false);
         return;
       }
-    } catch (emailError) {
-      console.error("Email notification error:", emailError);
+    } catch (submitError) {
+      console.error("Contact submit error:", submitError);
+      setError("There was an error sending your message. Please try again.");
+      recaptchaRef.current?.reset();
+      setRecaptchaToken(null);
+      setSubmitting(false);
+      return;
     }
 
     setSubmitted(true);
@@ -185,7 +170,7 @@ export default function Contact() {
                 </div>
                 <div className="text-left">
                   <p className="text-sm md:text-base font-bold text-black">
-                    {selectedOffice === "usa" ? "+1 (551) 371-2342" : "+91 93987 49595"}
+                    {selectedOffice === "usa" ? "+1 (609) 757-0781" : "+91 93987 49595"}
                   </p>
                 </div>
               </div>

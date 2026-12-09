@@ -6,7 +6,6 @@ const clients = [
   { name: "Microsoft", logo: "M" },
   { name: "Amazon", logo: "A" },
   { name: "Google", logo: "G" },
-  { name: "Salesforce", logo: "S" },
   { name: "Oracle", logo: "O" },
   { name: "IBM", logo: "I" },
   { name: "Cisco", logo: "C" },

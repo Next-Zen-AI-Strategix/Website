@@ -8,8 +8,9 @@ export const supabase = createClient(supabaseUrl, supabaseAnonKey);
 
 // Server-side Supabase client (for API routes)
 export const getServiceSupabase = () => {
-  const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY!;
-  return createClient(supabaseUrl, supabaseServiceKey);
+  const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!supabaseServiceKey) throw new Error('SUPABASE_SERVICE_ROLE_KEY is not set');
+  return createClient(supabaseUrl, supabaseServiceKey, { auth: { persistSession: false } });
 };
 
 // Database types
@@ -125,75 +126,11 @@ export const getJobs = async (country?: 'usa' | 'india') => {
   return { data, error };
 };
 
-export const getAllJobs = async (includeInactive = false) => {
-  let query = supabase.from('jobs').select('*');
-  if (!includeInactive) {
-    query = query.eq('is_active', true);
-  }
-  const { data, error } = await query.order('created_at', { ascending: false });
-  return { data, error };
-};
-
 export const getJobById = async (id: string) => {
   const { data, error } = await supabase
     .from('jobs')
     .select('*')
     .eq('id', id)
-    .single();
-  return { data, error };
-};
-
-export const createJob = async (job: Omit<Job, 'id' | 'created_at' | 'updated_at'>) => {
-  const { data, error } = await supabase
-    .from('jobs')
-    .insert(job)
-    .select()
-    .single();
-  return { data, error };
-};
-
-export const updateJob = async (id: string, updates: Partial<Job>) => {
-  const { data, error } = await supabase
-    .from('jobs')
-    .update({ ...updates, updated_at: new Date().toISOString() })
-    .eq('id', id)
-    .select()
-    .single();
-  return { data, error };
-};
-
-export const deleteJob = async (id: string) => {
-  const { error } = await supabase
-    .from('jobs')
-    .delete()
-    .eq('id', id);
-  return { error };
-};
-
-export const toggleJobStatus = async (id: string, isActive: boolean) => {
-  const { data, error } = await supabase
-    .from('jobs')
-    .update({ is_active: isActive, updated_at: new Date().toISOString() })
-    .eq('id', id)
-    .select()
-    .single();
-  return { data, error };
-};
-
-export const submitApplication = async (application: Record<string, unknown>) => {
-  const { data, error } = await supabase
-    .from('job_applications')
-    .insert(application)
-    .select()
-    .single();
-  return { data, error };
-};
-
-export const submitContactForm = async (submission: Partial<ContactSubmission>) => {
-  const { data, error } = await supabase
-    .from('contact_submissions')
-    .insert(submission)
-    .select()
     .single();
   return { data, error };
 };
@@ -211,20 +148,11 @@ export const uploadResume = async (file: File, uniqueId: string) => {
 
   if (error) {
     console.error('Upload error:', error);
-    return { url: null, error };
+    return { path: null, error };
   }
 
-  // Get signed URL for the file (valid for 1 year)
-  const { data: signedData, error: signedError } = await supabase.storage
-    .from('resumes')
-    .createSignedUrl(fileName, 60 * 60 * 24 * 365); // 1 year
-
-  if (signedError) {
-    console.error('Signed URL error:', signedError);
-    return { url: null, error: signedError };
-  }
-
-  return { url: signedData.signedUrl, error: null };
+  // The bucket is private; /api/apply creates the signed URL server-side
+  return { path: data.path, error: null };
 };
 
 // Auth helpers
@@ -263,15 +191,6 @@ export const getArticles = async (category?: string) => {
   return { data, error };
 };
 
-export const getAllArticles = async (includeUnpublished = false) => {
-  let query = supabase.from('articles').select('*');
-  if (!includeUnpublished) {
-    query = query.eq('is_published', true);
-  }
-  const { data, error } = await query.order('created_at', { ascending: false });
-  return { data, error };
-};
-
 export const getArticleBySlug = async (slug: string) => {
   const { data, error } = await supabase
     .from('articles')
@@ -291,53 +210,6 @@ export const getArticleCategories = async () => {
 
   const uniqueCategories = ['All', ...new Set(data?.map(a => a.category) || [])];
   return { categories: uniqueCategories, error: null };
-};
-
-export const createArticle = async (article: Omit<Article, 'id' | 'created_at' | 'updated_at'>) => {
-  const { data, error } = await supabase
-    .from('articles')
-    .insert(article)
-    .select()
-    .single();
-  return { data, error };
-};
-
-export const updateArticle = async (id: string, updates: Partial<Article>) => {
-  const { data, error } = await supabase
-    .from('articles')
-    .update({ ...updates, updated_at: new Date().toISOString() })
-    .eq('id', id)
-    .select()
-    .single();
-  return { data, error };
-};
-
-export const deleteArticle = async (id: string) => {
-  const { error } = await supabase
-    .from('articles')
-    .delete()
-    .eq('id', id);
-  return { error };
-};
-
-export const toggleArticlePublished = async (id: string, isPublished: boolean) => {
-  const { data, error } = await supabase
-    .from('articles')
-    .update({ is_published: isPublished, updated_at: new Date().toISOString() })
-    .eq('id', id)
-    .select()
-    .single();
-  return { data, error };
-};
-
-export const toggleArticleFeatured = async (id: string, featured: boolean) => {
-  const { data, error } = await supabase
-    .from('articles')
-    .update({ featured: featured, updated_at: new Date().toISOString() })
-    .eq('id', id)
-    .select()
-    .single();
-  return { data, error };
 };
 
 

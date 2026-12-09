@@ -1,6 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 import { verifyRecaptcha } from "@/lib/recaptcha";
+import { getServiceSupabase } from "@/lib/supabase";
+
+// Escape user input before putting it into the email HTML
+const esc = (value: unknown) =>
+  String(value ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
 // Initialize Brevo SMTP transporter
 const getTransporter = () => {
@@ -53,6 +58,23 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    // Save the submission (server-side, after captcha)
+    const { error: dbError } = await getServiceSupabase().from("contact_submissions").insert({
+      name,
+      email,
+      phone: phone || null,
+      interest,
+      details: message,
+      sms_opt_in: !!smsOptIn,
+    });
+    if (dbError) {
+      console.error("Contact insert error:", dbError);
+      return NextResponse.json(
+        { error: "There was an error sending your message. Please try again." },
+        { status: 500 }
+      );
+    }
+
     // Send email to info@nextzenaistrategix.com using Brevo SMTP
     const transporter = getTransporter();
     const mailOptions = {
@@ -94,14 +116,14 @@ export async function POST(request: NextRequest) {
                         <tr>
                           <td style="padding: 15px 0; border-bottom: 1px solid #eaeaea;">
                             <p style="margin: 0 0 5px 0; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #999999; font-weight: 600;">Name</p>
-                            <p style="margin: 0; font-size: 16px; color: #333333; font-weight: 500;">${name}</p>
+                            <p style="margin: 0; font-size: 16px; color: #333333; font-weight: 500;">${esc(name)}</p>
                           </td>
                         </tr>
                         <tr>
                           <td style="padding: 15px 0; border-bottom: 1px solid #eaeaea;">
                             <p style="margin: 0 0 5px 0; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #999999; font-weight: 600;">Email</p>
                             <p style="margin: 0; font-size: 16px;">
-                              <a href="mailto:${email}" style="color: #000000; text-decoration: none; border-bottom: 1px solid #D4FF00;">${email}</a>
+                              <a href="mailto:${esc(email)}" style="color: #000000; text-decoration: none; border-bottom: 1px solid #D4FF00;">${esc(email)}</a>
                             </p>
                           </td>
                         </tr>
@@ -109,7 +131,7 @@ export async function POST(request: NextRequest) {
                         <tr>
                           <td style="padding: 15px 0; border-bottom: 1px solid #eaeaea;">
                             <p style="margin: 0 0 5px 0; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #999999; font-weight: 600;">Phone</p>
-                            <p style="margin: 0; font-size: 16px; color: #333333; font-weight: 500;">${phone}${smsOptIn ? ' <span style="color: #D4FF00; font-weight: 600;">✓ SMS Opt-In</span>' : ''}</p>
+                            <p style="margin: 0; font-size: 16px; color: #333333; font-weight: 500;">${esc(phone)}${smsOptIn ? ' <span style="color: #D4FF00; font-weight: 600;">✓ SMS Opt-In</span>' : ''}</p>
                           </td>
                         </tr>
                         ` : ''}
@@ -125,14 +147,14 @@ export async function POST(request: NextRequest) {
                         <tr>
                           <td style="padding: 15px 0; border-bottom: 1px solid #eaeaea;">
                             <p style="margin: 0 0 5px 0; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #999999; font-weight: 600;">Company</p>
-                            <p style="margin: 0; font-size: 16px; color: #333333; font-weight: 500;">${company}</p>
+                            <p style="margin: 0; font-size: 16px; color: #333333; font-weight: 500;">${esc(company)}</p>
                           </td>
                         </tr>
                         ` : ''}
                         <tr>
                           <td style="padding: 15px 0; border-bottom: 1px solid #eaeaea;">
                             <p style="margin: 0 0 5px 0; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #999999; font-weight: 600;">Interest Area</p>
-                            <p style="margin: 0; font-size: 16px; color: #333333; font-weight: 500;">${interest || "Not specified"}</p>
+                            <p style="margin: 0; font-size: 16px; color: #333333; font-weight: 500;">${esc(interest || "Not specified")}</p>
                           </td>
                         </tr>
                       </table>
@@ -141,7 +163,7 @@ export async function POST(request: NextRequest) {
                       <div style="margin-bottom: 30px;">
                         <p style="margin: 0 0 10px 0; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: #999999; font-weight: 600;">Message</p>
                         <div style="background-color: #f8f8f8; border-left: 3px solid #D4FF00; padding: 20px; border-radius: 0 4px 4px 0;">
-                          <p style="margin: 0; font-size: 15px; color: #333333; line-height: 1.6; white-space: pre-wrap;">${message}</p>
+                          <p style="margin: 0; font-size: 15px; color: #333333; line-height: 1.6; white-space: pre-wrap;">${esc(message)}</p>
                         </div>
                       </div>
                       
@@ -149,8 +171,8 @@ export async function POST(request: NextRequest) {
                       <table role="presentation" style="width: 100%; border-collapse: collapse;">
                         <tr>
                           <td align="center">
-                            <a href="mailto:${email}" style="display: inline-block; background-color: #000000; color: #ffffff; text-decoration: none; padding: 14px 32px; border-radius: 4px; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;">
-                              Reply to ${name.split(' ')[0]}
+                            <a href="mailto:${esc(email)}" style="display: inline-block; background-color: #000000; color: #ffffff; text-decoration: none; padding: 14px 32px; border-radius: 4px; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px;">
+                              Reply to ${esc(name.split(' ')[0])}
                             </a>
                           </td>
                         </tr>
@@ -191,7 +213,11 @@ export async function POST(request: NextRequest) {
       `,
     };
 
-    await transporter.sendMail(mailOptions);
+    try {
+      await transporter.sendMail(mailOptions);
+    } catch (mailError) {
+      console.error("Contact email failed (submission was saved):", mailError);
+    }
 
     console.log("Contact form submission sent:", {
       name,

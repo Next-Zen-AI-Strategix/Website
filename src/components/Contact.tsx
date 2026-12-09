@@ -170,7 +170,7 @@ export default function Contact() {
                 </div>
                 <div className="text-left">
                   <p className="text-sm md:text-base font-bold text-black">
-                    {selectedOffice === "usa" ? "+1 (551) 371-2342" : "+91 93987 49595"}
+                    {selectedOffice === "usa" ? "+1 (609) 757-0781" : "+91 93987 49595"}
                   </p>
                 </div>
               </div>

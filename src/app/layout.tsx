@@ -221,7 +221,7 @@ const jsonLd = {
       name: siteName,
       image: `${siteUrl}/logo.png`,
       url: siteUrl,
-      telephone: "+1-201-555-0123",
+      telephone: "+1-609-757-0781",
       priceRange: "$$$$",
       description: "Enterprise AI consulting and digital transformation services",
       areaServed: [
